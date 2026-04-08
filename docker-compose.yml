@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  customer-support-env:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV_NAME=production
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./server:/app/server:ro
+      - ./models.py:/app/models.py:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+volumes:
+  env_data:

@@ -156,7 +156,7 @@ def root() -> Dict[str, str]:
 def main():
     """Main entry point for running the server."""
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=5001)
+    uvicorn.run(app, host="0.0.0.0", port=5000)
 
 
 if __name__ == "__main__":
